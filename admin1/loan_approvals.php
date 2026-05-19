@@ -1,0 +1,1 @@
+<?php /* FULL LOAN APPROVAL FILE */ ?>

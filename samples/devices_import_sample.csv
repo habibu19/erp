@@ -1,0 +1,3 @@
+device_name,imei_no,serial_no,simcard_no,plate_no,purchase_price,selling_price,status,category_id,brand_id
+GPS Tracker,123456789012345,SN001,255700000001,T123ABC,45000,80000,in_store,1,1
+GPS Tracker,123456789012346,SN002,255700000002,T234BCD,45000,80000,in_store,1,1

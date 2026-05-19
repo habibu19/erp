@@ -1,0 +1,10 @@
+<?php
+require_once "../includes/auth.php";
+requireRole(['admin']);
+require_once "../config/db.php";
+require_once "../includes/functions.php";
+ensureDeviceExchangeTable($pdo);
+$pageTitle = "Device Exchange Report";
+$rows = $pdo->query("SELECT r.*, c.customer_name, t.full_name AS technician_name, a.full_name AS approved_by_name, od.device_name AS old_device_name, od.imei_no AS old_imei, nd.device_name AS new_device_name, nd.imei_no AS new_imei FROM device_exchange_requests r LEFT JOIN customers c ON c.id=r.customer_id LEFT JOIN users t ON t.id=r.technician_id LEFT JOIN users a ON a.id=r.approved_by LEFT JOIN devices od ON od.id=r.old_device_id LEFT JOIN devices nd ON nd.id=r.new_device_id ORDER BY r.id DESC")->fetchAll(PDO::FETCH_ASSOC);
+include "../includes/header.php"; include "../includes/sidebar.php"; ?>
+<div class="content-wrapper"><section class="content-header"><h1>Device Exchange Report</h1></section><section class="content"><div class="box"><div class="box-header with-border"><h3 class="box-title">All Device Exchanges</h3></div><div class="box-body table-responsive"><table class="table table-bordered table-striped"><thead><tr><th>#</th><th>Date</th><th>Customer</th><th>Technician</th><th>Old Device</th><th>New Device</th><th>Status</th><th>Approved By</th></tr></thead><tbody><?php if($rows): foreach($rows as $row): ?><tr><td><?php echo (int)$row['id']; ?></td><td><?php echo htmlspecialchars($row['request_date']); ?></td><td><?php echo htmlspecialchars($row['customer_name'] ?: '-'); ?></td><td><?php echo htmlspecialchars($row['technician_name'] ?: '-'); ?></td><td><?php echo htmlspecialchars(($row['old_device_name'] ?: '-') . ' | ' . ($row['old_imei'] ?: '-')); ?></td><td><?php echo htmlspecialchars(($row['new_device_name'] ?: '-') . ' | ' . ($row['new_imei'] ?: '-')); ?></td><td><?php echo htmlspecialchars($row['approval_status']); ?></td><td><?php echo htmlspecialchars($row['approved_by_name'] ?: '-'); ?></td></tr><?php endforeach; else: ?><tr><td colspan="8" class="text-center">No records found</td></tr><?php endif; ?></tbody></table></div></div></section></div><?php include "../includes/footer.php"; ?>

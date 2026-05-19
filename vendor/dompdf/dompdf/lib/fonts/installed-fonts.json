@@ -1,0 +1,11 @@
+{
+    "source sans pro": {
+        "300_italic": "C:\\xampp\\htdocs\\erp\\vendor\\dompdf\\dompdf\/lib\/fonts\/source_sans_pro_300_italic_ed1bab1b1f94c7dfedc05a52cca3c4b1",
+        "italic": "C:\\xampp\\htdocs\\erp\\vendor\\dompdf\\dompdf\/lib\/fonts\/source_sans_pro_italic_cac41251f15b9a4aee7427d48e782d57",
+        "600_italic": "C:\\xampp\\htdocs\\erp\\vendor\\dompdf\\dompdf\/lib\/fonts\/source_sans_pro_600_italic_acaa0dce036b660685820cff3013a856",
+        "300": "C:\\xampp\\htdocs\\erp\\vendor\\dompdf\\dompdf\/lib\/fonts\/source_sans_pro_300_e6f8860060566bc31122c3e5b926afcc",
+        "normal": "C:\\xampp\\htdocs\\erp\\vendor\\dompdf\\dompdf\/lib\/fonts\/source_sans_pro_normal_527fd880e5f0616c5c6e47172134b1e2",
+        "600": "C:\\xampp\\htdocs\\erp\\vendor\\dompdf\\dompdf\/lib\/fonts\/source_sans_pro_600_f5c5a02c41b5fbd6bd434b8a16d81a23",
+        "bold": "source_sans_pro_bold_766695022bdb54b97f188041e36a8119"
+    }
+}
